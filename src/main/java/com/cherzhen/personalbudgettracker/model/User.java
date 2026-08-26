@@ -1,5 +1,6 @@
 package com.cherzhen.personalbudgettracker.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -11,6 +12,21 @@ public class User {
     private Long id;
 
     private String name;
+
+    @Column(unique = true, nullable = false)
+    private String email;
+
+    @JsonIgnore
+    @Column(nullable = false)
+    private String password;
+
+    public User() {}
+
+    public User(String name, String email, String password) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+    }
 
     public Long getId() {
         return id;
@@ -43,9 +59,4 @@ public class User {
     public void setPassword(String password) {
         this.password = password;
     }
-
-    private String email;
-    private String password;
-
-    // Getters and Setters
 }

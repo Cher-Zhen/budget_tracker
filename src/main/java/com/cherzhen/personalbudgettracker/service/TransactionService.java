@@ -23,11 +23,24 @@ public class TransactionService {
         return transactionRepository.save(transaction);
     }
 
+    public Transaction updateTransaction(Long id, Transaction updated) {
+        Transaction existing = transactionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Transaction not found"));
+        existing.setDescription(updated.getDescription());
+        existing.setAmount(updated.getAmount());
+        existing.setDate(updated.getDate());
+        existing.setType(updated.getType());
+        existing.setCategory(updated.getCategory());
+        existing.setRecurring(updated.isRecurring());
+        existing.setRecurrenceInterval(updated.getRecurrenceInterval());
+        return transactionRepository.save(existing);
+    }
+
     public void deleteTransaction(Long id) {
         transactionRepository.deleteById(id);
     }
 
-    public List<Transaction> getAllTransactions() {
-        return transactionRepository.findAll();
+    public List<Transaction> getRecurringTransactions(User user) {
+        return transactionRepository.findByUserAndRecurring(user, true);
     }
 }
